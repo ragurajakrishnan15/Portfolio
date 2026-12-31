@@ -940,6 +940,19 @@
             height: 12px;
         }
 
+        /* open-source pull request status */
+        .pr-status {
+            align-self: flex-start;
+            margin-bottom: 14px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1;
+        }
+
         .project-top {
             display: flex;
             justify-content: space-between;
@@ -1286,6 +1299,11 @@
 
         /* ─── RESPONSIVE ─── */
         @media (max-width: 1024px) {
+            .nav-links a {
+                padding-inline: 9px;
+                white-space: nowrap;
+            }
+
             .hero-grid {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 56px;
@@ -1480,6 +1498,7 @@
             <ul class="nav-links">
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#open-source">Open source</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -1507,6 +1526,7 @@
         <ul>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#open-source">Open source</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -1633,11 +1653,23 @@
             </div>
         </section>
 
+        <!-- ─── OPEN SOURCE ─── -->
+        <section id="open-source" class="block">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="eyebrow">03 / Open source</span>
+                    <h2>Open source <em>contributions</em></h2>
+                    <p>Each one links to its pull request.</p>
+                </div>
+                <div class="proj-grid" id="ossGrid"></div>
+            </div>
+        </section>
+
         <!-- ─── EXPERIENCE ─── -->
         <section id="experience" class="block">
             <div class="wrap">
                 <div class="sec-head reveal">
-                    <span class="eyebrow">03 / Experience</span>
+                    <span class="eyebrow">04 / Experience</span>
                     <h2>Three internships, <em>real</em> impact</h2>
                     <p>Building ML systems across healthcare, telecom, and growth analytics.</p>
                 </div>
@@ -1710,7 +1742,7 @@
         <section id="education" class="block">
             <div class="wrap">
                 <div class="sec-head reveal">
-                    <span class="eyebrow">04 / Education</span>
+                    <span class="eyebrow">05 / Education</span>
                     <h2>Where I <em>studied</em></h2>
                 </div>
 
@@ -1763,7 +1795,7 @@
         <section id="research" class="block">
             <div class="wrap">
                 <div class="sec-head reveal">
-                    <span class="eyebrow">05 / Research</span>
+                    <span class="eyebrow">06 / Research</span>
                     <h2>Published <em>work</em></h2>
                 </div>
                 <article class="pub reveal">
@@ -1787,7 +1819,7 @@
             <div class="wrap">
                 <div class="contact-card reveal">
                     <div>
-                        <span class="eyebrow">06 / Contact</span>
+                        <span class="eyebrow">07 / Contact</span>
                         <h2>Open to <em>ML, data science</em> and data engineering roles</h2>
                         <p>Based in New York, open anywhere in the US.</p>
                         <a href="mailto:rnatarajanma@binghamton.edu" class="btn btn-primary">Send an email
@@ -2035,6 +2067,22 @@
             ['Oct 2022', 'AWS Academy Graduate – AWS Academy Introduction to Cloud Semester 1', 'Amazon Web Services', '']
         ];
 
+        // merged open-source pull requests
+        const contributions = [
+            {
+                repo: 'sqlfluff/sqlfluff', pr: 9857, merged: 'Dec 2026',
+                name: 'Full SEARCH and CYCLE support for PostgreSQL',
+                text: 'Extended the SQL linter\'s PostgreSQL parser to accept every form of the SEARCH and CYCLE clauses in recursive CTEs, including multiple columns and both clauses together.',
+                tags: ['Python', 'SQL parsing', 'PostgreSQL']
+            },
+            {
+                repo: 'psf/black', pr: 6061, merged: 'Dec 2026',
+                name: 'Formatter crash on comments before a trailing comma',
+                text: 'Fixed a crash in the Python code formatter when --skip-magic-trailing-comma met a comment between a parenthesized item and its comma.',
+                tags: ['Python', 'Code formatting']
+            }
+        ];
+
         const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
         const tagsHtml = a => '<div class="tags">' + a.map(t => `<span class="tag">${esc(t)}</span>`).join('') + '</div>';
 
@@ -2082,6 +2130,18 @@
                 if (!open) document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
             });
         })();
+
+        document.getElementById('ossGrid').innerHTML = contributions.map((c, i) => `
+            <div class="card project feat reveal" style="--d:${(i % 3) * 70}ms">
+                <div class="project-top">
+                    <span class="mono">${esc(c.repo)} #${c.pr}</span>
+                    <span class="go">${ARROW}</span>
+                </div>
+                <span class="pr-status">Merged ${esc(c.merged)}</span>
+                <h3><a href="https://github.com/${c.repo}/pull/${c.pr}" target="_blank" rel="noopener">${esc(c.name)}</a></h3>
+                <p>${esc(c.text)}</p>
+                ${tagsHtml(c.tags)}
+            </div>`).join('');
 
         document.getElementById('certList').innerHTML = certs.map(c => `
             <div class="cert">
